@@ -38,7 +38,7 @@ svd.ijs Singular value decomposition
 trig.ijs Trigonometric functions
 )
 
-VERSION=: '1.2.10'
+VERSION=: '1.2.11'
 
 RELEASE=: ''
 
@@ -70,6 +70,7 @@ odeint.ijs
 pollard.ijs
 poly.ijs
 primutil.ijs
+quadraticsieve.ijs
 quatern.ijs
 rsa.ijs
 simplex.ijs
