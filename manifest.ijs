@@ -28,6 +28,7 @@ odeint.ijs Solve initial value ordinary differential equations
 pollard.ijs Pollard factorizations
 poly.ijs Polynomial functions
 primutil.ijs Primes - prime testing programs
+quadraticsieve.ijs Quadratic Sieve factorization
 quatern.ijs Definitions for quaternions
 rsa.ijs Examples of RSA encryption
 simplex.ijs Simplex method
@@ -37,7 +38,7 @@ svd.ijs Singular value decomposition
 trig.ijs Trigonometric functions
 )
 
-VERSION=: '1.2.9'
+VERSION=: '1.2.10'
 
 RELEASE=: ''
 
