@@ -19,7 +19,26 @@ rho =: 3 : 0
   end.
 )
 
+NB. Pollard's p-1 in J (Stage 1)
+NB. Usage: pm1 1000000007x * 1125899906842597x  (with smoothness bound B = 50000)
 
+pm1 =: 3 : 0
+  50000 pm1 y
+:
+  B =. x
+  N =. y
+  if. 0 = 2 | N do. 2x ; N <.@% 2x return. end.
+  primes =. p: i. p:^:_1 B
+  a =. 2x
+  NB. Process primes in small chunks so GMP modular exponentiation stays tight
+  for_p. primes do.
+    pk =. p
+    while. (pk * p) <: B do. pk =. pk * p end.
+    a =. N | a ^ x: pk
+  end.
+  g =. N +. <: a
+  if. (g > 1) *. (g < N) do. g ; N <.@% g else. 'No smooth p-1 factor found; try larger B' end.
+)
 
 NB. Usage: timespacex 'qs 26388279066623x * 35184372088891x'
 
@@ -44,10 +63,12 @@ gf2_nullspace =: 3 : 0
 qs =: 3 : 0
   if. 0 = 2 | y do. 2 ; y <.@% 2 return. end.
   if. 1 p: y do. y ; 1 return. end.
-
+  if. y < 10^10x do. rho y return. end.
   primes =. p: i. p:^:_1 >. 200 >. ^ 0.58 * %: (* ^.) ^. y
   odd_p =. }. primes
   Bp =. 2 , odd_p #~ 1 = odd_p | (y |~ odd_p) ^ (<.@-: <: odd_p)
+  if. 1 e. small =. 0 = Bp | y do. f =. {. small # Bp 
+			   f ; y <.@% f return. end.
   B =. _1x , x: Bp
   maxB =. {: Bp
   thresh =. 0.55 * ^. maxB
